@@ -4,7 +4,7 @@ description: >-
   Answers ABAP parameter questions. This can be activated by typing "/MPA:" -- this is the explicit trigger prefix for Migration Parameters Agent lookups.
 metadata:
   author: Jonathan Kwan
-  version: 1.0.0
+  version: 1.1.0
   tags: abap ecs parameters gco migration
   required-mcp-servers: "https://gco.ai.for.sap/mcp"
 ---
