@@ -42,7 +42,7 @@ If `USER_QUERY` matches any of these patterns:
 1. Respond immediately with the text below
 2. STOP — do not call any connector tool, do not proceed to any further steps, regardless of whether the GCO Agentic AI Hub connector is active or not
 
-> "The **Migration Parameters Agent** is made by the **PCO Technical Excellence Center**.
+> "The **Migration Parameters Agent** (v1.1.0) is made by the **PCO Technical Excellence Center**.
 > For questions or feedback, contact Jonathan Kwan at jonathan.kwan@sap.com."
 
 ## Step 3 — Check Prerequisite: GCO Agentic AI Hub Connector
