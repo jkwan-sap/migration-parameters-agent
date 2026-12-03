@@ -18,8 +18,8 @@ Activated when the user's message begins with `/MPA:`.
 The user's message starts with `/MPA:`. Extract everything after `/MPA:` (trim leading and trailing whitespace) as `USER_QUERY`.
 
 **Example:**
-- User types: `/MPA: What's the allowable range for catalog/cache_entries for a 256GB VM?`
-- `USER_QUERY` = `What's the allowable range for catalog/cache_entries for a 256GB VM?`
+- User types: `/MPA: My customer wants to set icm/min_threads to 200. Is it allowed?`
+- `USER_QUERY` = `My customer wants to set icm/min_threads to 200. Is it allowed?`
 
 If `USER_QUERY` is empty (the user typed `/MPA:` with nothing after it), stop and ask:
 > "What would you like to look up? Please add your question after `/MPA:`."

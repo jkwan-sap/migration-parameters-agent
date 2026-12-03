@@ -7,7 +7,7 @@ A Claude Code skill that answers ABAP parameter questions using the GCO Agentic 
 Trigger with `/MPA:` followed by your question:
 
 ```
-/MPA: What's the allowable range for catalog/cache_entries for a 256GB VM?
+/MPA: My customer wants to set icm/min_threads to 200. Is it allowed?
 ```
 
 ## Requirements
