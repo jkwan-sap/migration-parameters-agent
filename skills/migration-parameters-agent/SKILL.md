@@ -11,11 +11,11 @@ metadata:
 
 # Migration Parameters Agent
 
-Activated when the user's message begins with `/MPA:`.
+Activated when the user's message begins with `/MPA:` (case-insensitive: `/mpa:`, `/Mpa:`, etc. are all valid).
 
 ## Step 1 — Extract the Query
 
-The user's message starts with `/MPA:`. Extract everything after `/MPA:` (trim leading and trailing whitespace) as `USER_QUERY`.
+The user's message starts with `/MPA:` (or any case variant). Extract everything after the `/MPA:` prefix (trim leading and trailing whitespace) as `USER_QUERY`.
 
 **Example:**
 - User types: `/MPA: My customer wants to set icm/min_threads to 200. Is it allowed?`
