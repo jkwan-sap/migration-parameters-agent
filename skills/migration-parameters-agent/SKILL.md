@@ -70,8 +70,9 @@ Assemble the prompt exactly as shown below. Do not modify the restrictions block
 ```
 [RESTRICTIONS for QUERY]
 1.	Use only ECS Wiki Copilot agent
-2.	Reference only document "ABAP Parameters"
-3.	Do not reference the document "1 ABAP Parameters" that has "custom-specific ECS-BMW-Parameter standard"
+2.	Reference only 2 documents:
+- "ABAP Non-Security Parameters"
+- "ABAP Security Parameters"
 [QUERY]
 {USER_QUERY}
 ```
@@ -80,15 +81,17 @@ Replace `{USER_QUERY}` with the value extracted in Step 1.
 
 ## Step 5 — Send to GCO Agentic AI Hub
 
-Call the query tool from the GCO Agentic AI Hub connector with the full assembled prompt from Step 4 as the input. The connector exposes a tool for submitting natural language queries — use whichever tool is designed for sending a question or message (it may be named `query`, `ask`, `chat`, `prompt`, or similar).
+Call `ask_hub` from the GCO Agentic AI Hub connector with the full assembled prompt from Step 4 as the input.
 
-Pass the entire assembled prompt — restrictions block and query together — as the input to that tool.
+Pass the entire assembled prompt — restrictions block and query together — as the input.
 
 ## Step 6 — Return the Response
 
-Return the connector's response directly to the user, as-is. Do not summarize, reformat, or add commentary unless the user explicitly asks for it.
+If `ask_hub` returns a direct answer, return it to the user as-is. Do not summarize, reformat, or add commentary unless the user explicitly asks for it.
+
+If `ask_hub` returns a `task_id` instead of an answer, call `get_hub_result` with that `task_id` and keep calling it until the result is ready. Do not call `ask_hub` again. Once the result is ready, return it to the user as-is.
 
 ## Error Handling
 
 If the connector returns an empty or error response, tell the user:
-> "The GCO Agentic AI Hub did not return a result. Please check that the ECS Wiki Copilot agent and the 'ABAP Parameters' document are accessible, then try again."
+> "The GCO Agentic AI Hub did not return a result. Please check that the ECS Wiki Copilot agent and the 'ABAP Non-Security Parameters' and 'ABAP Security Parameters' documents are accessible, then try again."
